@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조무사·지원인력 근무표</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f1a;
+  --s0:#111623;--s1:#161c2d;--s2:#1c2238;--s3:#232a42;
+  --bo:rgba(255,255,255,.06);--bo2:rgba(255,255,255,.11);--bo3:rgba(255,255,255,.18);
+  --tx:#dde2f0;--tx2:#7f89a8;--tx3:#444e6a;
+  /* shift palette — teal / amber / indigo / slate */
+  --dc:#34d399;--dbg:rgba(52,211,153,.14);--db:rgba(52,211,153,.35);
+  --ec:#fbbf24;--ebg:rgba(251,191,36,.14);--eb:rgba(251,191,36,.35);
+  --nc:#818cf8;--nbg:rgba(129,140,248,.14);--nb:rgba(129,140,248,.35);
+  --oc:#475569;--obg:rgba(71,85,105,.12);--ob:rgba(71,85,105,.25);
+  --rc:#f87171;--rbg:rgba(248,113,113,.15);--rb:rgba(248,113,113,.4);
+  /* S 근무 — 지원인력 전용 (로즈/핑크) */
+  --sc:#f472b6;--sbg:rgba(244,114,182,.14);--sb:rgba(244,114,182,.38);
+  /* type colors */
+  --ca:#22d3ee;--cabg:rgba(34,211,238,.1);--cab:rgba(34,211,238,.3);
+  --cb:#fb923c;--cbbg:rgba(251,146,60,.1);--cbb:rgba(251,146,60,.3);
+  --green:#10b981;--yellow:#f59e0b;--red:#f87171;
+  /* 나이트 전담 강조 */
+  --noc:#c084fc;--nobg:rgba(192,132,252,.14);--nob:rgba(192,132,252,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Noto Sans KR',sans-serif;font-size:14px;min-height:100vh}
+
+/* ── layout ── */
+.app{display:flex;min-height:100vh}
+.sb{width:256px;flex-shrink:0;background:var(--s0);border-right:1px solid var(--bo);display:flex;flex-direction:column;overflow-y:auto}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:var(--bo2);border-radius:2px}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+/* ── sidebar ── */
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid var(--bo);display:flex;align-items:center;gap:10px}
+.sb-logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ca),#6366f1);display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;flex-shrink:0}
+.sb-logo-text{font-size:14px;font-weight:700;color:var(--tx);line-height:1.2}
+.sb-logo-sub{font-size:10px;color:var(--tx3);margin-top:1px;font-family:'JetBrains Mono',monospace}
+
+.mnav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--bo)}
+.mnbtn{background:var(--s2);border:1px solid var(--bo2);color:var(--tx2);border-radius:6px;width:26px;height:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mnbtn:hover{background:var(--s3);color:var(--tx)}.mnbtn .ti{font-size:13px}
+#mlbl{font-size:13px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--tx)}
+
+.sblk{padding:12px 14px 0}
+.sblk-lbl{font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+
+/* legend */
+.leg-grid{display:flex;flex-direction:column;gap:5px;padding:0 14px 10px}
+.leg{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--tx2)}
+.lbadge{width:24px;height:17px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.lbadge.D{background:var(--dbg);color:var(--dc);border:1px solid var(--db)}
+.lbadge.E{background:var(--ebg);color:var(--ec);border:1px solid var(--eb)}
+.lbadge.N{background:var(--nbg);color:var(--nc);border:1px solid var(--nb)}
+.lbadge.S{background:var(--sbg);color:var(--sc);border:1px solid var(--sb)}
+.lbadge.O{background:var(--obg);color:var(--oc);border:1px solid var(--ob)}
+.lbadge.R{background:var(--rbg);color:var(--rc);border:1px dashed var(--rb)}
+.lbadge.NT{background:var(--nobg);color:var(--noc);border:1px solid var(--nob)}
+
+/* type blocks */
+.type-blocks{padding:0 14px 10px;display:flex;flex-direction:column;gap:5px}
+/* day-type tabs */
+.day-tabs{display:flex;gap:3px;margin-bottom:8px}
+.day-tab{flex:1;padding:4px 0;border-radius:5px;border:1px solid var(--bo2);background:transparent;color:var(--tx3);font-size:10px;font-weight:700;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .14s;text-align:center}
+.day-tab:hover{background:var(--s3);color:var(--tx2)}
+.day-tab.active-wd{background:var(--s3);border-color:var(--bo3);color:var(--tx)}
+.day-tab.active-sat{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.4);color:#60a5fa}
+.day-tab.active-sun{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.4);color:#f87171}
+.req-panel{display:none}.req-panel.visible{display:block}
+.tblk{border-radius:8px;padding:8px 10px;border:1px solid}
+.tblk.조무사{background:rgba(34,211,238,.06);border-color:var(--cab)}
+.tblk.지원인력{background:rgba(251,146,60,.06);border-color:var(--cbb)}
+.tblk-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.tblk-name{font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.tblk.조무사 .tblk-name{color:var(--ca)}
+.tblk.지원인력 .tblk-name{color:var(--cb)}
+.tblk-name .ti{font-size:13px}
+.req-fields{display:flex;flex-direction:column;gap:4px}
+.rf{display:flex;align-items:center;gap:6px}
+.rf label{font-size:10px;color:var(--tx2);width:48px;display:flex;align-items:center;gap:3px}
+.rf label .ti{font-size:11px}
+.rf input[type=number]{width:38px;background:var(--s3);border:1px solid var(--bo2);color:var(--tx);border-radius:5px;padding:3px 5px;font-size:11px;font-family:'JetBrains Mono',monospace;text-align:center}
+.rf input:focus{outline:none;border-color:#6366f1}
+.rf span{font-size:10px;color:var(--tx3)}
+
+/* staff list */
+.staff-scroll{flex:1;overflow-y:auto;padding:0 8px 6px;min-height:0}
+.staff-scroll::-webkit-scrollbar{width:3px}.staff-scroll::-webkit-scrollbar-thumb{background:var(--bo2);border-radius:2px}
+.type-sep{padding:4px 6px 2px;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.si{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:7px;cursor:pointer;transition:background .12s;margin-bottom:1px}
+.si:hover{background:var(--s2)}
+.sav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.si-info{flex:1;min-width:0}
+.si-name{font-size:12px;font-weight:500;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-meta{font-size:10px;color:var(--tx3);display:flex;gap:3px;align-items:center;margin-top:1px;flex-wrap:wrap}
+.tbadge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace}
+.tbadge.조무사{background:var(--cabg);color:var(--ca)}
+.tbadge.지원인력{background:var(--cbbg);color:var(--cb)}
+.tbadge.나이트전담{background:var(--nobg);color:var(--noc);border:1px solid var(--nob)}
+.off-chip{font-size:9px;color:var(--tx3);background:var(--s2);border-radius:3px;padding:1px 4px;border:1px solid var(--bo2)}
+.add-btn{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:7px;cursor:pointer;color:var(--tx3);font-size:11px;border:1px dashed var(--bo2);background:transparent;width:100%;transition:all .15s;font-family:'Noto Sans KR',sans-serif}
+.add-btn:hover{background:var(--s2);color:var(--tx2)}.add-btn .ti{font-size:13px}
+
+/* ── topbar ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-bottom:1px solid var(--bo);background:var(--s0);gap:10px;flex-wrap:wrap}
+.topbar-ttl{font-size:15px;font-weight:700;letter-spacing:-.3px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.topbar-ttl .ti{font-size:16px;color:var(--ca)}
+.topbar-act{display:flex;gap:5px;flex-wrap:wrap}
+.btn{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--bo2);background:var(--s2);color:var(--tx2);font-family:'Noto Sans KR',sans-serif;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--s3);color:var(--tx)}.btn .ti{font-size:13px}
+.btn-primary{background:#3730a3;border-color:#6366f1;color:#c7d2fe}.btn-primary:hover{background:#312e81}
+.btn-teal{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);color:#6ee7b7}.btn-teal:hover{background:rgba(52,211,153,.22)}
+.btn-red{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35);color:#fca5a5}.btn-red:hover{background:rgba(248,113,113,.22)}
+
+/* ── banners ── */
+.banner{display:flex;align-items:center;gap:10px;padding:7px 20px;font-size:11px;flex-shrink:0}
+.banner-req{background:rgba(248,113,113,.07);border-bottom:1px solid rgba(248,113,113,.18);color:#fca5a5}
+.banner-req .ti{color:var(--rc)}
+.banner-info{background:rgba(99,102,241,.07);border-bottom:1px solid rgba(99,102,241,.18);color:#a5b4fc;font-size:10px}
+.banner-info .ti{color:#818cf8}
+
+/* ── stats ── */
+.stats{display:flex;gap:1px;background:var(--bo);border-bottom:1px solid var(--bo);flex-shrink:0;overflow-x:auto}
+.stats::-webkit-scrollbar{height:0}
+.sc{flex:1;background:var(--s0);padding:8px 12px;display:flex;align-items:center;gap:8px;min-width:72px}
+.sc-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.sc-lbl{font-size:9px;color:var(--tx3);margin-bottom:1px}
+.sc-val{font-size:16px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1}
+
+/* ── table ── */
+.tw{flex:1;overflow:auto;padding:14px 18px}
+.tw::-webkit-scrollbar{height:5px;width:5px}.tw::-webkit-scrollbar-thumb{background:var(--bo2);border-radius:3px}
+table{border-collapse:collapse;width:100%;min-width:700px}
+thead th{background:var(--s0);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--bo2)}
+.th-inner{padding:7px 3px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.th-num{font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--tx2)}
+.th-wd{font-size:9px;color:var(--tx3)}
+.th-nc{width:140px;padding:7px 12px;text-align:left;font-size:10px;color:var(--tx3);font-weight:500;position:sticky;left:0;background:var(--s0);z-index:20;border-right:1px solid var(--bo2)}
+th.sat .th-num{color:#60a5fa}th.sun .th-num{color:#f87171}th.tday .th-num{color:#fbbf24}th.tday{background:rgba(245,158,11,.05)}
+tbody tr{border-bottom:1px solid var(--bo)}
+tbody tr:hover{background:rgba(255,255,255,.012)}
+tbody td{padding:3px 2px;vertical-align:middle;text-align:center;min-width:34px}
+.td-name{position:sticky;left:0;background:var(--s0);border-right:1px solid var(--bo2);padding:6px 9px;text-align:left;z-index:5}
+.td-ni{display:flex;align-items:center;gap:6px}
+
+/* type sep row */
+.typ-row td{padding:5px 8px;background:var(--s2);border-bottom:1px solid var(--bo2)}
+.typ-row-inner{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.6px}
+
+/* indicator row */
+.ind-row td{padding:2px 2px;border-bottom:1px solid var(--bo2)}
+.ind-cell{display:flex;flex-direction:column;gap:2px;align-items:center}
+.ind-bar{width:24px;height:3px;border-radius:2px;background:var(--s3);overflow:hidden}
+.ind-fill{height:3px;border-radius:2px;transition:width .3s}
+
+/* cell */
+.cell{width:30px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;cursor:pointer;margin:0 auto;transition:all .12s;border:1px solid transparent;user-select:none;position:relative}
+.cell:hover{transform:scale(1.12)}
+.cell.D{background:var(--dbg);color:var(--dc);border-color:var(--db)}
+.cell.E{background:var(--ebg);color:var(--ec);border-color:var(--eb)}
+.cell.N{background:var(--nbg);color:var(--nc);border-color:var(--nb)}
+.cell.S{background:var(--sbg);color:var(--sc);border-color:var(--sb)}
+.cell.O{background:var(--obg);color:var(--oc);border-color:var(--ob)}
+.cell.REQ{background:var(--rbg);color:var(--rc);border-color:var(--rb);border-style:dashed}
+.cell.tday-cell{box-shadow:0 0 0 1.5px #f59e0b}
+/* violation highlight */
+.cell.vio{box-shadow:0 0 0 1.5px var(--red),inset 0 0 0 1px rgba(248,113,113,.15)}
+
+/* row summary */
+.rsum{display:flex;gap:2px;padding:0 3px;flex-wrap:wrap}
+.rs{font-size:9px;font-weight:700;font-family:'JetBrains Mono',monospace;padding:1px 4px;border-radius:3px}
+.rs.D{background:var(--dbg);color:var(--dc)}.rs.E{background:var(--ebg);color:var(--ec)}
+.rs.N{background:var(--nbg);color:var(--nc)}.rs.S{background:var(--sbg);color:var(--sc)}.rs.O{background:var(--obg);color:var(--oc)}
+.rs.warn{background:rgba(248,113,113,.15);color:var(--red)}
+
+/* picker */
+.picker{position:fixed;background:var(--s2);border:1px solid var(--bo2);border-radius:9px;padding:5px;display:flex;gap:3px;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.pk{width:34px;height:30px;border-radius:5px;border:1px solid transparent;cursor:pointer;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;transition:transform .1s}
+.pk:hover{transform:scale(1.08)}
+.pk.D{background:var(--dbg);color:var(--dc);border-color:var(--db)}.pk.E{background:var(--ebg);color:var(--ec);border-color:var(--eb)}
+.pk.N{background:var(--nbg);color:var(--nc);border-color:var(--nb)}.pk.S{background:var(--sbg);color:var(--sc);border-color:var(--sb)}.pk.O{background:var(--obg);color:var(--oc);border-color:var(--ob)}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:200}
+.modal{background:var(--s1);border:1px solid var(--bo2);border-radius:14px;padding:22px;width:380px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal h3{font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:7px;color:var(--tx)}
+.mf{margin-bottom:11px}.mf label{font-size:11px;color:var(--tx2);display:block;margin-bottom:4px}
+.mf input,.mf select{width:100%;padding:7px 10px;background:var(--s2);border:1px solid var(--bo2);border-radius:7px;color:var(--tx);font-size:13px;font-family:'Noto Sans KR',sans-serif}
+.mf input:focus,.mf select:focus{outline:none;border-color:#6366f1}
+.mf-row{display:flex;gap:8px}
+.mf-row .mf{flex:1}
+.color-row{display:flex;gap:5px;flex-wrap:wrap}
+.cdot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .1s}
+.cdot:hover,.cdot.sel{border-color:#fff;transform:scale(1.15)}
+.mact{display:flex;gap:7px;justify-content:flex-end;margin-top:16px}
+.minfo{background:var(--s2);border-radius:7px;padding:8px 10px;font-size:11px;color:var(--tx2);border-left:2px solid #6366f1;margin-top:8px;line-height:1.6}
+.minfo.night{border-color:var(--noc)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0 2px;border-top:1px solid var(--bo);margin-top:6px}
+.toggle-row label{font-size:11px;color:var(--tx2);display:flex;align-items:center;gap:5px}
+.toggle-row label .ti{font-size:14px;color:var(--noc)}
+.tog{position:relative;width:36px;height:20px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0}
+.tog-sl{position:absolute;cursor:pointer;inset:0;background:var(--s3);border-radius:10px;transition:.2s}
+.tog-sl:before{content:'';position:absolute;width:14px;height:14px;left:3px;bottom:3px;background:var(--tx3);border-radius:50%;transition:.2s}
+.tog input:checked+.tog-sl{background:rgba(192,132,252,.4)}
+.tog input:checked+.tog-sl:before{transform:translateX(16px);background:var(--noc)}
+
+/* gen result */
+.gen-res{position:fixed;bottom:20px;right:20px;background:var(--s2);border:1px solid var(--bo2);border-radius:12px;padding:14px 17px;font-size:12px;z-index:150;box-shadow:0 8px 28px rgba(0,0,0,.6);max-width:300px;animation:sup .2s ease}
+@keyframes sup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.gr-ttl{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;font-size:13px}
+.gr-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--bo);font-size:11px;color:var(--tx2)}
+.gr-row:last-of-type{border-bottom:none}
+.gr-row span:last-child{font-weight:600;color:var(--tx);font-family:'JetBrains Mono',monospace}
+.gr-warn{font-size:11px;color:var(--red);margin-top:8px;padding:6px 8px;background:rgba(248,113,113,.08);border-radius:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-icon"><i class="ti ti-building-hospital"></i></div>
+    <div>
+      <div class="sb-logo-text">지원인력 근무표</div>
+      <div class="sb-logo-sub">3-SHIFT · SUPPORT STAFF</div>
+    </div>
+  </div>
+
+  <div class="mnav">
+    <button class="mnbtn" onclick="chMo(-1)"><i class="ti ti-chevron-left"></i></button>
+    <span id="mlbl"></span>
+    <button class="mnbtn" onclick="chMo(1)"><i class="ti ti-chevron-right"></i></button>
+  </div>
+
+  <div class="sblk"><div class="sblk-lbl">근무 유형</div></div>
+  <div class="leg-grid">
+    <div class="leg"><div class="lbadge D">D</div><span>데이 07:00–15:00</span></div>
+    <div class="leg"><div class="lbadge E">E</div><span>이브닝 15:00–23:00</span></div>
+    <div class="leg"><div class="lbadge N">N</div><span>나이트 23:00–07:00</span></div>
+    <div class="leg"><div class="lbadge NT">NT</div><span>나이트 전담 (월 15N·15O)</span></div>
+    <div class="leg"><div class="lbadge S">S</div><span>스페셜 (지원인력 전용)</span></div>
+    <div class="leg"><div class="lbadge O">O</div><span>오프</span></div>
+    <div class="leg"><div class="lbadge R">R</div><span>오프 리퀘스트</span></div>
+  </div>
+
+  <div class="sblk"><div class="sblk-lbl">필수 인원 설정</div></div>
+  <!-- 요일 탭 -->
+  <div style="padding:0 14px 6px">
+    <div class="day-tabs">
+      <button class="day-tab active-wd" id="tab-wd" onclick="switchDayTab('wd')">평일</button>
+      <button class="day-tab" id="tab-sat" onclick="switchDayTab('sat')">토요일</button>
+      <button class="day-tab" id="tab-sun" onclick="switchDayTab('sun')">일요일</button>
+    </div>
+  </div>
+
+  <!-- 평일 패널 -->
+  <div class="type-blocks req-panel visible" id="panel-wd">
+    <div class="tblk 조무사">
+      <div class="tblk-hd"><div class="tblk-name"><i class="ti ti-user-heart"></i>조무사</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-wd-조무사-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-wd-조무사-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-wd-조무사-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+    <div class="tblk 지원인력">
+      <div class="tblk-hd"><div class="tblk-name"><i class="ti ti-users"></i>지원인력</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-wd-지원인력-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-wd-지원인력-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-wd-지원인력-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sparkles" style="color:var(--sc)"></i>스페셜</label><input type="number" id="req-wd-지원인력-S" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토요일 패널 -->
+  <div class="type-blocks req-panel" id="panel-sat">
+    <div class="tblk 조무사" style="border-color:rgba(96,165,250,.3)">
+      <div class="tblk-hd"><div class="tblk-name" style="color:#60a5fa"><i class="ti ti-user-heart"></i>조무사 (토)</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-sat-조무사-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-sat-조무사-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-sat-조무사-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+    <div class="tblk 지원인력" style="border-color:rgba(96,165,250,.3)">
+      <div class="tblk-hd"><div class="tblk-name" style="color:#60a5fa"><i class="ti ti-users"></i>지원인력 (토)</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-sat-지원인력-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-sat-지원인력-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-sat-지원인력-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sparkles" style="color:var(--sc)"></i>스페셜</label><input type="number" id="req-sat-지원인력-S" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 일요일 패널 -->
+  <div class="type-blocks req-panel" id="panel-sun">
+    <div class="tblk 조무사" style="border-color:rgba(248,113,113,.3)">
+      <div class="tblk-hd"><div class="tblk-name" style="color:#f87171"><i class="ti ti-user-heart"></i>조무사 (일)</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-sun-조무사-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-sun-조무사-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-sun-조무사-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+    <div class="tblk 지원인력" style="border-color:rgba(248,113,113,.3)">
+      <div class="tblk-hd"><div class="tblk-name" style="color:#f87171"><i class="ti ti-users"></i>지원인력 (일)</div></div>
+      <div class="req-fields">
+        <div class="rf"><label><i class="ti ti-sun" style="color:var(--dc)"></i>데이</label><input type="number" id="req-sun-지원인력-D" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sunset" style="color:var(--ec)"></i>이브닝</label><input type="number" id="req-sun-지원인력-E" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-moon" style="color:var(--nc)"></i>나이트</label><input type="number" id="req-sun-지원인력-N" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+        <div class="rf"><label><i class="ti ti-sparkles" style="color:var(--sc)"></i>스페셜</label><input type="number" id="req-sun-지원인력-S" value="1" min="0" max="10" onchange="renderTable()"><span>명</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sblk"><div class="sblk-lbl">직원 목록</div></div>
+  <div class="staff-scroll" id="staff-list"></div>
+  <div style="padding:5px 8px 14px">
+    <button class="add-btn" onclick="openAddModal()"><i class="ti ti-plus"></i>직원 추가</button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-ttl"><i class="ti ti-calendar-stats"></i><span id="topbar-ttl"></span></div>
+    <div class="topbar-act">
+      <button class="btn btn-red" id="req-btn" onclick="toggleReqMode()"><i class="ti ti-calendar-event"></i>리퀘스트</button>
+      <button class="btn btn-teal" onclick="autoGen()"><i class="ti ti-wand"></i>자동 생성</button>
+      <button class="btn" onclick="clearAll()"><i class="ti ti-trash"></i>초기화</button>
+      <button class="btn btn-primary" onclick="exportCSV()"><i class="ti ti-download"></i>CSV</button>
+    </div>
+  </div>
+
+  <div id="req-banner" style="display:none" class="banner banner-req">
+    <i class="ti ti-calendar-event"></i>
+    <span><strong>리퀘스트 입력 모드</strong> — 오프(O) 셀만 클릭해 오프 요청을 등록하세요. 근무 배정된 셀은 입력되지 않습니다.</span>
+    <button class="btn" style="margin-left:auto;padding:3px 9px;font-size:11px" onclick="toggleReqMode()">완료</button>
+  </div>
+
+  <div class="banner banner-info">
+    <i class="ti ti-info-circle"></i>
+    <span>자동 생성 규칙: 리퀘스트 오프 고정 · 연속 나이트 최대 3일 · 연속 근무 5일 이하 · 나이트 후 투오프 보장 · E→D 금지 · S→D 금지 · 월 오프 개수 준수</span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tw">
+    <table id="tbl">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- Picker -->
+<div class="picker" id="picker" style="display:none">
+  <button class="pk D" onclick="setShift('D')">D</button>
+  <button class="pk E" onclick="setShift('E')">E</button>
+  <button class="pk N" onclick="setShift('N')">N</button>
+  <button class="pk S" id="pk-s" onclick="setShift('S')">S</button>
+  <button class="pk O" onclick="setShift('O')">O</button>
+</div>
+
+<!-- Modal -->
+<div class="ov" id="modal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3><i class="ti ti-user-plus" style="color:var(--ca)"></i><span id="modal-ttl">직원 추가</span></h3>
+    <div class="mf-row">
+      <div class="mf"><label>이름</label><input id="mn-name" type="text" placeholder="홍길동" maxlength="12"></div>
+      <div class="mf"><label>구분</label>
+        <select id="mn-type" onchange="onTypeChange()">
+          <option value="조무사">조무사</option>
+          <option value="지원인력">지원인력</option>
+        </select>
+      </div>
+    </div>
+    <div class="toggle-row">
+      <label><i class="ti ti-moon"></i>나이트 전담 (월 15 나이트 · 15 오프)</label>
+      <label class="tog"><input type="checkbox" id="mn-night" onchange="onNightToggle()"><span class="tog-sl"></span></label>
+    </div>
+    <div id="offcount-row" class="mf" style="margin-top:10px">
+      <label>월 오프 개수</label>
+      <input id="mn-offcount" type="number" value="8" min="1" max="20" placeholder="8" oninput="updateMnInfo()">
+    </div>
+    <div class="mf">
+      <label>색상</label>
+      <div class="color-row" id="color-row" style="margin-top:2px"></div>
+    </div>
+    <div class="minfo" id="mn-info"></div>
+    <div class="mact">
+      <button class="btn" onclick="document.getElementById('modal').style.display='none'">취소</button>
+      <button class="btn btn-primary" onclick="saveStaff()">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLORS=['#22d3ee','#fb923c','#34d399','#f472b6','#a78bfa','#38bdf8','#fb7185','#a3e635','#fbbf24','#e879f9','#60a5fa','#f97316'];
+const WD=['일','월','화','수','목','금','토'];
+const TODAY=new Date();
+const TYPES=['조무사','지원인력'];
+const isNightOnly=s=>!!s.nightOnly;
+
+let Y,M,staff=[],sched={},reqs={},reqMode=false,pSid=null,pDay=null,selColor=COLORS[0],editId=null;
+
+function init(){
+  Y=TODAY.getFullYear();M=TODAY.getMonth();
+  staff=[
+    {id:1,name:'김영희',type:'조무사',nightOnly:false,offCount:8,color:COLORS[0]},
+    {id:2,name:'이철수',type:'조무사',nightOnly:false,offCount:8,color:COLORS[1]},
+    {id:3,name:'박미나',type:'조무사',nightOnly:false,offCount:8,color:COLORS[2]},
+    {id:4,name:'최동현',type:'지원인력',nightOnly:false,offCount:9,color:COLORS[3]},
+    {id:5,name:'정수진',type:'지원인력',nightOnly:false,offCount:9,color:COLORS[4]},
+    {id:6,name:'윤재현',type:'지원인력',nightOnly:false,offCount:9,color:COLORS[5]},
+  ];
+  render();
+  setupTableEvents();
+}
+
+function getDays(){
+  const n=new Date(Y,M+1,0).getDate();
+  return Array.from({length:n},(_,i)=>{const d=new Date(Y,M,i+1);return{day:i+1,wd:d.getDay()};});
+}
+const sk=(sid,day)=>`${Y}-${M}-${sid}-${day}`;
+const getS=(sid,day)=>sched[sk(sid,day)]||'O';
+const isReq=(sid,day)=>!!reqs[sk(sid,day)];
+const getReq=(type,sh,wd)=>{
+  // wd: 0=일,6=토, else 평일
+  const key=wd===0?'sun':wd===6?'sat':'wd';
+  const el=document.getElementById(`req-${key}-${type}-${sh}`);
+  return el?parseInt(el.value)||0:0;
+};
+
+function switchDayTab(tab){
+  ['wd','sat','sun'].forEach(t=>{
+    document.getElementById(`panel-${t}`).classList.toggle('visible',t===tab);
+    const btn=document.getElementById(`tab-${t}`);
+    btn.className='day-tab'+(t===tab?` active-${t}`:'');
+  });
+}
+
+function chMo(d){M+=d;if(M<0){M=11;Y--;}if(M>11){M=0;Y++;}render();}
+
+function render(){
+  document.getElementById('mlbl').textContent=`${Y}.${String(M+1).padStart(2,'0')}`;
+  document.getElementById('topbar-ttl').textContent=`${Y}년 ${M+1}월 지원인력 근무표`;
+  renderSidebar();renderStats();renderTable();
+}
+
+function renderSidebar(){
+  let html='';
+  // 나이트 전담 별도 섹션
+  const ntStaff=staff.filter(s=>isNightOnly(s));
+  if(ntStaff.length){
+    html+=`<div class="type-sep" style="color:var(--noc)">나이트 전담</div>`;
+    html+=ntStaff.map(s=>`<div class="si" ondblclick="openEditModal(${s.id})">
+      <div class="sav" style="background:${s.color}20;color:${s.color};border:1px solid ${s.color}40">${s.name[0]}</div>
+      <div class="si-info">
+        <div class="si-name">${s.name}</div>
+        <div class="si-meta">
+          <span class="tbadge 나이트전담">NT</span>
+          <span class="tbadge ${s.type}" style="font-size:8px">${s.type==='조무사'?'조무':'지원'}</span>
+          <span class="off-chip"><i class="ti ti-moon" style="font-size:9px"></i> N15·O15</span>
+        </div>
+      </div>
+    </div>`).join('');
+  }
+  // 일반 직원
+  TYPES.forEach(tp=>{
+    const ts=staff.filter(s=>s.type===tp&&!isNightOnly(s));
+    if(!ts.length)return;
+    const col=tp==='조무사'?'var(--ca)':'var(--cb)';
+    html+=`<div class="type-sep" style="color:${col}">${tp}</div>`;
+    html+=ts.map(s=>`<div class="si" ondblclick="openEditModal(${s.id})">
+      <div class="sav" style="background:${s.color}20;color:${s.color};border:1px solid ${s.color}40">${s.name[0]}</div>
+      <div class="si-info">
+        <div class="si-name">${s.name}</div>
+        <div class="si-meta">
+          <span class="tbadge ${s.type}">${s.type==='조무사'?'조무':'지원'}</span>
+          <span class="off-chip"><i class="ti ti-moon-off" style="font-size:9px"></i> 월 ${s.offCount}일 오프</span>
+        </div>
+      </div>
+    </div>`).join('');
+  });
+  document.getElementById('staff-list').innerHTML=html;
+}
+
+function renderStats(){
+  const days=getDays();
+  let d=0,e=0,n=0,s2=0,r=0,vioCount=0;
+  staff.forEach(s=>{
+    const v=checkViolations(s.id,days);
+    vioCount+=v.length;
+    days.forEach(dy=>{
+      const sh=getS(s.id,dy.day);
+      if(sh==='D')d++;else if(sh==='E')e++;else if(sh==='N')n++;else if(sh==='S')s2++;
+      if(isReq(s.id,dy.day))r++;
+    });
+  });
+  const total=staff.length*days.length;
+  const cov=total>0?Math.round((d+e+n+s2)/total*100):0;
+  document.getElementById('stats').innerHTML=`
+    <div class="sc"><div class="sc-icon" style="background:var(--cabg);color:var(--ca)"><i class="ti ti-user-heart"></i></div><div><div class="sc-lbl">조무사</div><div class="sc-val" style="color:var(--ca)">${staff.filter(s=>s.type==='조무사'&&!isNightOnly(s)).length}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--cbbg);color:var(--cb)"><i class="ti ti-users"></i></div><div><div class="sc-lbl">지원인력</div><div class="sc-val" style="color:var(--cb)">${staff.filter(s=>s.type==='지원인력'&&!isNightOnly(s)).length}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--nobg);color:var(--noc)"><i class="ti ti-moon-stars"></i></div><div><div class="sc-lbl">나이트전담</div><div class="sc-val" style="color:var(--noc)">${staff.filter(s=>isNightOnly(s)).length}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--dbg);color:var(--dc)"><i class="ti ti-sun"></i></div><div><div class="sc-lbl">데이</div><div class="sc-val" style="color:var(--dc)">${d}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--ebg);color:var(--ec)"><i class="ti ti-sunset"></i></div><div><div class="sc-lbl">이브닝</div><div class="sc-val" style="color:var(--ec)">${e}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--nbg);color:var(--nc)"><i class="ti ti-moon"></i></div><div><div class="sc-lbl">나이트</div><div class="sc-val" style="color:var(--nc)">${n}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--sbg);color:var(--sc)"><i class="ti ti-sparkles"></i></div><div><div class="sc-lbl">스페셜(S)</div><div class="sc-val" style="color:var(--sc)">${s2}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:var(--rbg);color:var(--rc)"><i class="ti ti-calendar-event"></i></div><div><div class="sc-lbl">리퀘스트</div><div class="sc-val" style="color:var(--rc)">${r}</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:rgba(16,185,129,.1);color:var(--green)"><i class="ti ti-chart-bar"></i></div><div><div class="sc-lbl">충족률</div><div class="sc-val" style="color:var(--green)">${cov}%</div></div></div>
+    <div class="sc"><div class="sc-icon" style="background:rgba(248,113,113,.1);color:var(--red)"><i class="ti ti-alert-triangle"></i></div><div><div class="sc-lbl">규칙위반</div><div class="sc-val" style="color:${vioCount>0?'var(--red)':'var(--green)'}">${vioCount}</div></div></div>`;
+}
+
+/* ── violation checker ── */
+function checkViolations(sid,days){
+  const vioDays=[];
+  let consecWork=0,consecNight=0;
+  days.forEach((d,i)=>{
+    const sh=getS(sid,d.day);
+    const prev=i>0?getS(sid,days[i-1].day):null;
+    const prev2=i>1?getS(sid,days[i-2].day):null;
+    const isWork=sh==='D'||sh==='E'||sh==='N'||sh==='S';
+    if(isWork)consecWork++;else consecWork=0;
+    if(sh==='N')consecNight++;else consecNight=0;
+    // 연속 근무 5일 초과
+    if(consecWork>5)vioDays.push({day:d.day,type:'연속근무'});
+    // 연속 나이트 3일 초과
+    if(consecNight>3)vioDays.push({day:d.day,type:'연속나이트'});
+    // 나이트 후 D/E (투오프 미보장)
+    if((sh==='D'||sh==='E')&&(prev==='N'||(prev==='O'&&prev2==='N')))
+      vioDays.push({day:d.day,type:'나이트후투오프'});
+    // E→D, S→D 금지
+    if(sh==='D'&&(prev==='E'||prev==='S'))
+      vioDays.push({day:d.day,type:'ED또는SD금지'});
+  });
+  return vioDays;
+}
+
+function getVioSet(sid,days){
+  return new Set(checkViolations(sid,days).map(v=>v.day));
+}
+
+function renderTable(){
+  const days=getDays();
+  const thead=document.getElementById('thead');
+  thead.innerHTML=`<tr>
+    <th class="th-nc">직원</th>
+    ${days.map(d=>{
+      const isT=Y===TODAY.getFullYear()&&M===TODAY.getMonth()&&d.day===TODAY.getDate();
+      const cls=d.wd===0?'sun':d.wd===6?'sat':'';
+      return`<th class="${cls}${isT?' tday':''}"><div class="th-inner"><div class="th-num">${String(d.day).padStart(2,'0')}</div><div class="th-wd">${WD[d.wd]}</div></div></th>`;
+    }).join('')}
+    <th style="padding:7px 8px;font-size:9px;color:var(--tx3);min-width:100px;white-space:nowrap">합계·오프현황</th>
+  </tr>`;
+
+  const tbody=document.getElementById('tbody');tbody.innerHTML='';
+
+  function makeIndRow(type,color,ts){
+    const tr=document.createElement('tr');tr.className='ind-row';
+    tr.innerHTML=`<td class="td-name" style="padding:4px 9px"><span style="font-size:9px;font-weight:700;color:${color}">${type} 배치현황</span></td>`+
+    days.map(d=>{
+      const rD=getReq(type,'D',d.wd),rE=getReq(type,'E',d.wd),rN=getReq(type,'N',d.wd);
+      const rS=type==='지원인력'?getReq(type,'S',d.wd):0;
+      const dc=ts.filter(s=>getS(s.id,d.day)==='D').length;
+      const ec=ts.filter(s=>getS(s.id,d.day)==='E').length;
+      const nc=ts.filter(s=>getS(s.id,d.day)==='N').length;
+      const sc2=ts.filter(s=>getS(s.id,d.day)==='S').length;
+      const dP=rD>0?Math.min(100,dc/rD*100):dc>0?100:0;
+      const eP=rE>0?Math.min(100,ec/rE*100):ec>0?100:0;
+      const nP=rN>0?Math.min(100,nc/rN*100):nc>0?100:0;
+      const sP=rS>0?Math.min(100,sc2/rS*100):sc2>0?100:0;
+      return`<td><div class="ind-cell">
+        <div class="ind-bar"><div class="ind-fill" style="width:${dP}%;background:${dc>=rD?'var(--dc)':'var(--red)'}"></div></div>
+        <div class="ind-bar"><div class="ind-fill" style="width:${eP}%;background:${ec>=rE?'var(--ec)':'var(--red)'}"></div></div>
+        <div class="ind-bar"><div class="ind-fill" style="width:${nP}%;background:${nc>=rN?'var(--nc)':'var(--red)'}"></div></div>
+        ${type==='지원인력'?`<div class="ind-bar"><div class="ind-fill" style="width:${sP}%;background:${sc2>=rS?'var(--sc)':'var(--red)'}"></div></div>`:''}
+      </div></td>`;
+    }).join('')+'<td></td>';
+    return tr;
+  }
+
+  function makeStaffRow(s){
+    const isNT=isNightOnly(s);
+    const vios=isNT?new Set():getVioSet(s.id,days);
+    let dc=0,ec=0,nc=0,sc2=0,oc=0;
+    const cells=days.map(d=>{
+      const sh=getS(s.id,d.day);
+      if(sh==='D')dc++;else if(sh==='E')ec++;else if(sh==='N')nc++;else if(sh==='S')sc2++;else oc++;
+      const isT=Y===TODAY.getFullYear()&&M===TODAY.getMonth()&&d.day===TODAY.getDate();
+      const req=isReq(s.id,d.day)&&sh==='O';
+      const dispCls=req?'REQ':sh;
+      const dispTxt=req?'R':sh;
+      const isVio=vios.has(d.day)&&!req;
+      // NT: N셀에 보라 강조 테두리
+      const ntStyle=isNT&&sh==='N'?` style="background:var(--nobg);color:var(--noc);border-color:var(--nob)"`:'';
+      return`<td><div class="cell ${dispCls}${isT?' tday-cell':''}${isVio?' vio':''}" data-sid="${s.id}" data-day="${d.day}"${ntStyle}>${dispTxt}</div></td>`;
+    }).join('');
+    const offTarget=isNT?15:s.offCount;
+    const offColor=oc>offTarget?'var(--red)':oc===offTarget?'var(--green)':'var(--tx2)';
+    const nightTarget=isNT?15:null;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="td-name"><div class="td-ni">
+      <div class="sav" style="width:24px;height:24px;font-size:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;background:${s.color}20;color:${s.color};border:1px solid ${s.color}40">${s.name[0]}</div>
+      <div>
+        <div style="font-size:11px;font-weight:500;color:var(--tx);display:flex;align-items:center;gap:4px">
+          ${s.name}
+          ${isNT?`<span class="tbadge 나이트전담" style="font-size:8px">NT</span>`:`<span class="tbadge ${s.type}" style="font-size:8px">${s.type==='조무사'?'조무':'지원'}</span>`}
+        </div>
+        <div style="font-size:9px;color:var(--tx3)">${isNT?'나이트 전담':'오프 목표 '+s.offCount+'일'}</div>
+      </div>
+    </div></td>`+cells+
+    `<td><div class="rsum">
+      ${dc>0?`<span class="rs D">D${dc}</span>`:''}
+      ${ec>0?`<span class="rs E">E${ec}</span>`:''}
+      ${nc>0?`<span class="rs N" style="${isNT?'background:var(--nobg);color:var(--noc)':''}">${isNT?'N':'N'}${nc}${isNT?'/15':''}</span>`:''}
+      ${sc2>0?`<span class="rs S">S${sc2}</span>`:''}
+      <span class="rs O" style="color:${offColor}">O${oc}${isNT?'/15':'/'+s.offCount}</span>
+      ${vios.size>0?`<span class="rs warn"><i class="ti ti-alert-triangle" style="font-size:9px"></i>${vios.size}</span>`:''}
+    </div></td>`;
+    return tr;
+  }
+
+  // 나이트 전담 행
+  const ntAll=staff.filter(s=>isNightOnly(s));
+  if(ntAll.length){
+    const sepNT=document.createElement('tr');sepNT.className='typ-row';
+    sepNT.innerHTML=`<td colspan="${days.length+2}"><div class="typ-row-inner" style="color:var(--noc)"><i class="ti ti-moon-stars" style="font-size:12px"></i>나이트 전담</div></td>`;
+    tbody.appendChild(sepNT);
+    ntAll.forEach(s=>tbody.appendChild(makeStaffRow(s)));
+  }
+
+  TYPES.forEach(tp=>{
+    const ts=staff.filter(s=>s.type===tp&&!isNightOnly(s));
+    if(!ts.length)return;
+    const col=tp==='조무사'?'var(--ca)':'var(--cb)';
+    const sep=document.createElement('tr');sep.className='typ-row';
+    sep.innerHTML=`<td colspan="${days.length+2}"><div class="typ-row-inner" style="color:${col}"><i class="ti ${tp==='조무사'?'ti-user-heart':'ti-users'}" style="font-size:12px"></i>${tp}</div></td>`;
+    tbody.appendChild(sep);
+    tbody.appendChild(makeIndRow(tp,col,ts));
+    ts.forEach(s=>tbody.appendChild(makeStaffRow(s)));
+  });
+}
+
+/* ── request mode ── */
+function toggleReqMode(){
+  reqMode=!reqMode;
+  document.getElementById('req-banner').style.display=reqMode?'flex':'none';
+  const btn=document.getElementById('req-btn');
+  if(reqMode){
+    btn.style.background='rgba(248,113,113,.25)';
+    btn.style.borderColor='rgba(248,113,113,.55)';
+    btn.innerHTML='<i class="ti ti-check"></i>완료';
+  } else {
+    btn.style.background='';
+    btn.style.borderColor='';
+    btn.innerHTML='<i class="ti ti-calendar-event"></i>리퀘스트';
+  }
+}
+
+function handleCell(e, sid, day){
+  if(reqMode){
+    const sh = getS(sid, day);
+    if(sh==='D'||sh==='E'||sh==='N'||sh==='S') return;
+    const k = sk(sid, day);
+    if(reqs[k]){ delete reqs[k]; } else { reqs[k] = true; }
+    renderStats();
+    renderTable();
+  } else {
+    openPicker(e, sid, day);
+  }
+}
+
+// 이벤트 위임: tbody에서 .cell 클릭 처리
+document.addEventListener('DOMContentLoaded', function(){
+  setupTableEvents();
+});
+function setupTableEvents(){
+  const tbl = document.getElementById('tbl');
+  if(!tbl) return;
+  tbl.addEventListener('click', function(e){
+    const cell = e.target.closest('.cell');
+    if(!cell) return;
+    e.stopPropagation();
+    const sid = parseInt(cell.dataset.sid);
+    const day = parseInt(cell.dataset.day);
+    if(!isNaN(sid) && !isNaN(day)) handleCell(e, sid, day);
+  });
+}
+
+function setShift(sh){
+  if(pSid&&pDay){
+    sched[sk(pSid,pDay)]=sh;
+    if(sh!=='O') delete reqs[sk(pSid,pDay)];
+    renderStats(); renderTable();
+  }
+  document.getElementById('picker').style.display='none';
+  pSid=null; pDay=null;
+}
+
+// S 버튼은 지원인력 클릭 시에만 표시
+function openPicker(e, sid, day){
+  pSid=sid; pDay=day;
+  const s=staff.find(x=>x.id===sid);
+  const pk=document.getElementById('picker');
+  document.getElementById('pk-s').style.display=s&&s.type==='지원인력'?'flex':'none';
+  pk.style.display='flex';
+  const rect=e.target.getBoundingClientRect();
+  let top=rect.bottom+6, left=rect.left-10;
+  if(left+220>window.innerWidth) left=window.innerWidth-230;
+  pk.style.top=top+'px'; pk.style.left=left+'px';
+}
+
+document.addEventListener('click', function(e){
+  const pk=document.getElementById('picker');
+  if(pk && pk.style.display!=='none' && !pk.contains(e.target)){
+    pk.style.display='none';
+  }
+});
+
+/* ══════════════════════════════════════════
+   AUTO GENERATE
+   규칙:
+   1. 리퀘스트 날짜 → 오프 고정
+   2. 연속 나이트 최대 3일
+   3. 연속 근무(D/E/N) 최대 5일
+   4. 나이트 후 2일 오프 보장
+   5. 월 오프 개수 최대한 준수
+   6. 각 교대 필수 인원 충족
+   ══════════════════════════════════════════ */
+function autoGen(){
+  const days=getDays();
+  const totalDays=days.length;
+  const ntStaff=staff.filter(s=>isNightOnly(s));
+  const regStaff=staff.filter(s=>!isNightOnly(s));
+
+  if(!confirm(`나이트 전담자는 리퀘스트 반영 후 15 나이트 · 15 오프로 배치됩니다.\n일반 직원은 기존 규칙대로 자동 생성됩니다.\n계속하시겠습니까?`))return;
+
+  const ns={};
+  const wl={};
+  staff.forEach(s=>{wl[s.id]={D:0,E:0,N:0,O:0};});
+
+  /* ─ helpers ─ */
+  const getNS=(sid,day)=>ns[sk(sid,day)]||null;
+  const getEff=(sid,day)=>{const v=getNS(sid,day);if(!v)return null;if(v==='O_REQ'||v==='O_OFF')return'O';return v;};
+  const isHard=(sid,day)=>{const v=getNS(sid,day);return v==='N'||v==='O_REQ'||v==='O_OFF';};
+
+  function consecWorkCount(sid,day){
+    let c=0;for(let d2=day-1;d2>=1;d2--){const v=getEff(sid,d2);if(v==='D'||v==='E'||v==='N'||v==='S')c++;else break;}return c;
+  }
+  function consecNightCount(sid,day){
+    let c=0;for(let d2=day-1;d2>=1;d2--){if(getEff(sid,d2)==='N')c++;else break;}return c;
+  }
+  function canAssign(sid,day,sh){
+    if(isHard(sid,day))return false;
+    if(getEff(sid,day)!==null)return false;
+    const p=getEff(sid,day-1)||null;
+    const p2=getEff(sid,day-2)||null;
+    if((sh==='D'||sh==='E')&&p==='N')return false;        // N 후 D/E 금지 (투오프)
+    if((sh==='D'||sh==='E')&&p2==='N'&&p==='O')return false; // N→O→D/E 금지
+    if(sh==='D'&&p==='E')return false;                    // E→D 금지
+    if(sh==='D'&&p==='S')return false;                    // S→D 금지
+    if(sh==='N'&&consecNightCount(sid,day)>=3)return false;
+    if((sh==='D'||sh==='E'||sh==='N'||sh==='S')&&consecWorkCount(sid,day)>=5)return false;
+    return true;
+  }
+  function lockPost(sid,day){
+    if(day+1<=totalDays&&!ns[sk(sid,day+1)])ns[sk(sid,day+1)]='O_OFF';
+    if(day+2<=totalDays&&!ns[sk(sid,day+2)])ns[sk(sid,day+2)]='O_OFF';
+  }
+
+  /* ── STEP 1: 리퀘스트 잠금 (모든 직원) ── */
+  days.forEach(d=>{
+    staff.forEach(s=>{
+      if(isReq(s.id,d.day)) ns[sk(s.id,d.day)]='O_REQ';
+    });
+  });
+
+  /* ── STEP 2: 나이트 전담 배치 — 15N·15O, 리퀘스트는 오프 고정 ── */
+  ntStaff.forEach(s=>{
+    // 리퀘스트 날 제외한 가용일
+    const avail=days.filter(d=>getNS(s.id,d.day)===null);
+    const reqCount=days.filter(d=>getNS(s.id,d.day)==='O_REQ').length;
+    // 목표: 15 나이트 (리퀘스트가 많으면 그만큼 줄어들 수 있음)
+    const nightTarget=Math.min(15, avail.length - Math.max(0, 15 - (days.length - reqCount - 15)));
+    // 균등 간격으로 나이트 배치
+    const step=Math.max(1, Math.floor(avail.length / Math.max(1, nightTarget)));
+    let count=0, i=0;
+    while(count < nightTarget && i < avail.length){
+      const d=avail[i].day;
+      if(getNS(s.id,d)===null){
+        ns[sk(s.id,d)]='N'; wl[s.id].N++; count++;
+        lockPost(s.id,d);
+        i += step;
+      } else { i++; }
+    }
+    // 나머지 미배정 → O
+    days.forEach(d=>{
+      if(!getNS(s.id,d.day)){ns[sk(s.id,d.day)]='O'; wl[s.id].O++;}
+    });
+  });
+
+  /* ── STEP 3: 일반 직원 기존 N 수기 보존 ── */
+  days.forEach(d=>{
+    regStaff.forEach(s=>{
+      const existing=getS(s.id,d.day);
+      if(existing==='N'&&!getNS(s.id,d.day)){
+        ns[sk(s.id,d.day)]='N';wl[s.id].N++;
+        lockPost(s.id,d.day);
+      }
+    });
+  });
+
+  /* ── STEP 4: 교대별 필수 인원 배치 (D, E, S) — 유형별, 일반 직원만 ── */
+  TYPES.forEach(tp=>{
+    const ts=regStaff.filter(s=>s.type===tp);
+
+    // 나이트 필수인원: N이 부족한 날에 추가 배치 시도
+    days.forEach(d=>{
+      const curN=ts.filter(s=>getEff(s.id,d.day)==='N').length;
+      const rN=getReq(tp,'N',d.wd);
+      if(curN<rN){
+        const need=rN-curN;
+        const eligible=ts.filter(s=>canAssign(s.id,d.day,'N'))
+          .sort((a,b)=>wl[a.id].N-wl[b.id].N);
+        let cnt=0;
+        for(const s of eligible){
+          if(cnt>=need)break;
+          ns[sk(s.id,d.day)]='N';wl[s.id].N++;cnt++;
+          lockPost(s.id,d.day);
+        }
+      }
+    });
+
+    days.forEach(d=>{
+      ['D','E','S'].forEach(sh=>{
+        if(sh==='S'&&tp!=='지원인력')return; // S는 지원인력만
+        const req=getReq(tp,sh,d.wd);
+        const cur=ts.filter(s=>getEff(s.id,d.day)===sh).length;
+        if(cur<req){
+          const need=req-cur;
+          // 오프 여유가 있는 사람 우선
+          const eligible=ts.filter(s=>canAssign(s.id,d.day,sh))
+            .sort((a,b)=>{
+              // 현재 오프 수가 목표보다 많이 남은 사람 우선
+              const remA=a.offCount-(days.length-(wl[a.id].D+wl[a.id].E+wl[a.id].N+Object.keys(ns).filter(k=>k.startsWith(`${Y}-${M}-${a.id}-`)&&(ns[k]==='O_OFF'||ns[k]==='O_REQ')).length));
+              const remB=b.offCount-(days.length-(wl[b.id].D+wl[b.id].E+wl[b.id].N+Object.keys(ns).filter(k=>k.startsWith(`${Y}-${M}-${b.id}-`)&&(ns[k]==='O_OFF'||ns[k]==='O_REQ')).length));
+              return (wl[a.id][sh]||0)-(wl[b.id][sh]||0);
+            });
+          let cnt=0;
+          for(const s of eligible){
+            if(cnt>=need)break;
+            ns[sk(s.id,d.day)]=sh;wl[s.id][sh]=(wl[s.id][sh]||0)+1;cnt++;
+          }
+        }
+      });
+    });
+  });
+
+  /* ── STEP 5: 남은 셀 → 오프 목표 맞추며 채우기 (일반 직원만) ── */
+  regStaff.forEach(s=>{
+    // 현재까지 확정된 근무 수
+    const workedSoFar=days.filter(d=>{
+      const v=ns[sk(s.id,d.day)];
+      return v==='D'||v==='E'||v==='N'||v==='S';
+    }).length;
+    const hardOffSoFar=days.filter(d=>{
+      const v=ns[sk(s.id,d.day)];
+      return v==='O_OFF'||v==='O_REQ';
+    }).length;
+    const unassigned=days.filter(d=>!ns[sk(s.id,d.day)]);
+    const targetOff=s.offCount;
+    const currentOff=days.length-workedSoFar-hardOffSoFar; // remaining unassigned will be O
+    // need to assign some unassigned to work shifts (D or E) to stay within offCount
+    // offSlots = targetOff - hardOffSoFar
+    const remainOffBudget=Math.max(0,targetOff-hardOffSoFar);
+    // unassigned cells: fill (unassigned.length - remainOffBudget) with work, rest with O
+    const workNeeded=Math.max(0,unassigned.length-remainOffBudget);
+    let workAssigned=0;
+    unassigned.forEach(d=>{
+      if(workAssigned<workNeeded){
+        let sh=null;
+        if(canAssign(s.id,d.day,'D'))sh='D';
+        else if(canAssign(s.id,d.day,'E'))sh='E';
+        else if(s.type==='지원인력'&&canAssign(s.id,d.day,'S'))sh='S';
+        if(sh){ns[sk(s.id,d.day)]=sh;wl[s.id][sh]=(wl[s.id][sh]||0)+1;workAssigned++;}
+        else{ns[sk(s.id,d.day)]='O';wl[s.id].O=(wl[s.id].O||0)+1;}
+      } else {
+        ns[sk(s.id,d.day)]='O';wl[s.id].O=(wl[s.id].O||0)+1;
+      }
+    });
+  });
+
+  /* ── STEP 6: commit ── */
+  const clean={};
+  Object.keys(ns).forEach(k=>{clean[k]=(ns[k]==='O_REQ'||ns[k]==='O_OFF')?'O':ns[k];});
+  // 일반 직원 미설정 셀 → O
+  regStaff.forEach(s=>days.forEach(d=>{if(!clean[sk(s.id,d.day)])clean[sk(s.id,d.day)]='O';}));
+  // 나이트 전담 미설정 셀 → O (이미 위에서 처리됐지만 안전망)
+  ntStaff.forEach(s=>days.forEach(d=>{if(!clean[sk(s.id,d.day)])clean[sk(s.id,d.day)]='O';}));
+  sched=clean;
+
+  /* stats */
+  let tD=0,tE=0,tN=0,unmet=0,reqMet=0,offHit=0;
+  const reqTotal=Object.keys(reqs).filter(k=>k.startsWith(`${Y}-${M}-`)).length;
+  TYPES.forEach(tp=>{
+    const ts=staff.filter(s=>s.type===tp);
+    const isSupport=tp==='지원인력';
+    days.forEach(d=>{
+      const rD=getReq(tp,'D',d.wd),rE=getReq(tp,'E',d.wd),rN=getReq(tp,'N',d.wd);
+      const rSv=isSupport?getReq(tp,'S',d.wd):0;
+      const dc=ts.filter(s=>sched[sk(s.id,d.day)]==='D').length;
+      const ec=ts.filter(s=>sched[sk(s.id,d.day)]==='E').length;
+      const nc=ts.filter(s=>sched[sk(s.id,d.day)]==='N').length;
+      const sc2=ts.filter(s=>sched[sk(s.id,d.day)]==='S').length;
+      if(dc<rD||ec<rE||nc<rN||sc2<rSv)unmet++;
+    });
+  });
+  staff.forEach(s=>{
+    const oc=days.filter(d=>sched[sk(s.id,d.day)]==='O').length;
+    if(Math.abs(oc-s.offCount)<=1)offHit++;
+    const sh=sched[sk(s.id,1)];
+    tD+=days.filter(d=>sched[sk(s.id,d.day)]==='D').length;
+    tE+=days.filter(d=>sched[sk(s.id,d.day)]==='E').length;
+    tN+=days.filter(d=>sched[sk(s.id,d.day)]==='N').length;
+  });
+  Object.keys(reqs).filter(k=>k.startsWith(`${Y}-${M}-`)).forEach(k=>{if(sched[k]==='O')reqMet++;});
+
+  renderStats();renderTable();
+  showRes(tD,tE,tN,unmet,reqMet,reqTotal,offHit);
+}
+
+function showRes(d,e,n,unmet,rm,rt,offHit){
+  let el=document.getElementById('grel');if(el)el.remove();
+  el=document.createElement('div');el.id='grel';el.className='gen-res';
+  // count violations
+  const days=getDays();
+  let totalVio=0;
+  staff.forEach(s=>totalVio+=checkViolations(s.id,days).length);
+  el.innerHTML=`<div class="gr-ttl" style="color:var(--green)"><i class="ti ti-check"></i>자동 생성 완료</div>
+    <div class="gr-row"><span>데이 배정</span><span>${d}회</span></div>
+    <div class="gr-row"><span>이브닝 배정</span><span>${e}회</span></div>
+    <div class="gr-row"><span>나이트 배정</span><span>${n}회</span></div>
+    <div class="gr-row"><span>필수인원 미달 일수</span><span style="color:${unmet===0?'var(--green)':'var(--red)'}">${unmet}일</span></div>
+    <div class="gr-row"><span>리퀘스트 반영</span><span style="color:${rm===rt?'var(--green)':'var(--yellow)'}">${rm}/${rt}</span></div>
+    <div class="gr-row"><span>오프 목표 달성 (±1)</span><span style="color:var(--green)">${offHit}/${staff.length}명</span></div>
+    <div class="gr-row"><span>규칙 위반</span><span style="color:${totalVio===0?'var(--green)':'var(--red)'}">${totalVio}건</span></div>
+    ${totalVio>0?`<div class="gr-warn"><i class="ti ti-alert-triangle" style="font-size:11px"></i> 위반 셀은 빨간 테두리로 표시됩니다. 셀 클릭으로 수동 조정하세요.</div>`:''}
+    <button class="btn" style="width:100%;margin-top:10px;justify-content:center;font-size:11px" onclick="this.parentElement.remove()"><i class="ti ti-x"></i>닫기</button>`;
+  document.body.appendChild(el);
+  setTimeout(()=>{const e=document.getElementById('grel');if(e)e.remove();},12000);
+}
+
+function clearAll(){
+  if(!confirm('모든 배치와 리퀘스트를 초기화하시겠습니까?'))return;
+  sched={};reqs={};render();
+}
+
+/* ── modal ── */
+function onNightToggle(){
+  const isNT=document.getElementById('mn-night').checked;
+  document.getElementById('offcount-row').style.display=isNT?'none':'block';
+  updateMnInfo();
+}
+function onTypeChange(){ updateMnInfo(); }
+function updateMnInfo(){
+  const isNT=document.getElementById('mn-night').checked;
+  const info=document.getElementById('mn-info');
+  if(isNT){
+    info.className='minfo night';
+    info.textContent='나이트 전담: 자동 생성 시 월 15 나이트 + 15 오프로 배치됩니다. 리퀘스트(오프 요청)는 입력 가능하며, 리퀘스트 날은 오프로 고정됩니다.';
+  } else {
+    info.className='minfo';
+    const oc=parseInt(document.getElementById('mn-offcount').value)||8;
+    const daysInMonth=new Date(Y,M+1,0).getDate();
+    info.textContent=`이번 달 ${daysInMonth}일 기준 근무 ${daysInMonth-oc}일 / 오프 ${oc}일 배정됩니다.`;
+  }
+}
+function openAddModal(){
+  editId=null;
+  document.getElementById('modal-ttl').textContent='직원 추가';
+  document.getElementById('mn-name').value='';
+  document.getElementById('mn-type').value='조무사';
+  document.getElementById('mn-night').checked=false;
+  document.getElementById('mn-offcount').value='8';
+  document.getElementById('offcount-row').style.display='block';
+  selColor=COLORS[staff.length%COLORS.length];
+  buildColorRow();updateMnInfo();
+  document.getElementById('modal').style.display='flex';
+  setTimeout(()=>document.getElementById('mn-name').focus(),50);
+}
+function openEditModal(id){
+  const s=staff.find(x=>x.id===id);if(!s)return;
+  editId=id;
+  document.getElementById('modal-ttl').textContent='직원 수정';
+  document.getElementById('mn-name').value=s.name;
+  document.getElementById('mn-type').value=s.type;
+  document.getElementById('mn-night').checked=!!s.nightOnly;
+  document.getElementById('mn-offcount').value=s.offCount||8;
+  document.getElementById('offcount-row').style.display=s.nightOnly?'none':'block';
+  selColor=s.color;
+  buildColorRow();updateMnInfo();
+  document.getElementById('modal').style.display='flex';
+}
+function buildColorRow(){
+  document.getElementById('color-row').innerHTML=COLORS.map(c=>
+    `<div class="cdot${c===selColor?' sel':''}" style="background:${c}" onclick="selColor='${c}';document.querySelectorAll('.cdot').forEach(d=>d.classList.remove('sel'));this.classList.add('sel')"></div>`
+  ).join('');
+}
+function saveStaff(){
+  const name=document.getElementById('mn-name').value.trim();
+  if(!name){document.getElementById('mn-name').focus();return;}
+  const nightOnly=document.getElementById('mn-night').checked;
+  const obj={
+    name,
+    type:document.getElementById('mn-type').value,
+    nightOnly,
+    offCount:nightOnly?15:parseInt(document.getElementById('mn-offcount').value)||8,
+    color:selColor
+  };
+  if(editId){Object.assign(staff.find(s=>s.id===editId),obj);}
+  else{staff.push({id:Date.now(),...obj});}
+  document.getElementById('modal').style.display='none';
+  render();
+}
+
+/* ── CSV ── */
+function exportCSV(){
+  const days=getDays();
+  const hdr=['이름','구분','오프목표',...days.map(d=>`${d.day}일(${WD[d.wd]})`),'D합계','E합계','N합계','S합계','O합계','리퀘스트'];
+  const rows=staff.map(s=>{
+    const cells=days.map(d=>isReq(s.id,d.day)&&getS(s.id,d.day)==='O'?'R':getS(s.id,d.day));
+    const dc=cells.filter(x=>x==='D').length,ec=cells.filter(x=>x==='E').length,nc=cells.filter(x=>x==='N').length,sc2=cells.filter(x=>x==='S').length,oc=cells.filter(x=>x==='O'||x==='R').length;
+    return[s.name,s.type,s.offCount,...cells,dc,ec,nc,sc2,oc,days.filter(d=>isReq(s.id,d.day)).length];
+  });
+  const csv=[hdr,...rows].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'}));
+  a.download=`지원인력근무표_${Y}${String(M+1).padStart(2,'0')}.csv`;a.click();
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){document.getElementById('picker').style.display='none';document.getElementById('modal').style.display='none';}
+  if(e.key==='Enter'&&document.getElementById('modal').style.display!=='none')saveStaff();
+});
+
+init();
+</script>
+</body>
+</html>
